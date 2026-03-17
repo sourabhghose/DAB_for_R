@@ -1,0 +1,26 @@
+bundle:
+  name: DAB_for_R
+
+include:
+  - resources/*.yml
+
+variables:
+  warehouse_id:
+    description: SQL warehouse ID for running SQL file tasks
+    default: "75fd8278393d07eb"
+  catalog:
+    description: Unity Catalog name
+    default: "main"
+  schema:
+    description: Schema name
+    default: "default"
+  param_mtm_date:
+    description: MTM date parameter passed to gas.sql (yyyyMMdd)
+    default: "20260317"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: DEFAULT

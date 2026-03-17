@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    gas_sql_job:
+      name: "[${bundle.target}] Gas SQL File Job"
+      tasks:
+        - task_key: run_gas_sql
+          sql_task:
+            file:
+              path: ${workspace.file_path}/gas.sql
+              source: WORKSPACE
+            warehouse_id: ${var.warehouse_id}
+            parameters:
+              param_mtm_date: ${var.param_mtm_date}
+
+    r_notebook_job:
+      name: "[${bundle.target}] R Notebook Job"
+      tasks:
+        - task_key: run_r_notebook
+          notebook_task:
+            notebook_path: ../src/r_main.r
+            source: WORKSPACE
+          new_cluster:
+            spark_version: "15.4.x-scala2.12"
+            num_workers: 0
+            policy_id: "E05E27B13F00039A"
+            spark_env_vars:
+              CATALOG: ${var.catalog}
+              SCHEMA: ${var.schema}
+              PARAM_MTM_DATE: ${var.param_mtm_date}
